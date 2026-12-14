@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>QuantumLens Studio</title>
+<meta name="claude:search" content="QuantumLens Studio is an interactive 3D quantum computing classroom. Build 3-qubit circuits, watch Bloch sphere arrows rotate, solve quantum teleportation and Deutsch-Jozsa missions, and explore a glossary and gate decomposer. Dark space-glass look, like a physics lab simulator or Qiskit composer for beginners.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header id="tp-nav">
+  <div class="brand">QuantumLens <span>Studio</span></div>
+  <nav id="nav">
+    <a href="#welcome" data-v="welcome">Welcome</a><a href="#story" data-v="story">Story Quest<i data-d="story"></i></a><a href="#lab" data-v="lab">3D Sandbox</a><a href="#missions" data-v="missions">Problem Solver</a><a href="#atlas" data-v="atlas">Atlas</a>
+  </nav>
+  <button class="btn" data-act="tour">Spotlight tour</button>
+</header>
+
+<main>
+<section id="v-welcome" class="view">
+  <div class="hero">
+    <div>
+      <div class="muted mono">Qubits and Quantum Circuits · zero physics needed</div>
+      <h1>A bit is a switch.<br>A qubit is a dial.</h1>
+      <p style="font-size:16px;max-width:520px">A quantum computer stores information in qubits. Each one is drawn as an arrow inside a sphere. Gates turn the arrow, and a final look (measurement) turns it into a plain 0 or 1. Poke the live qubit on the right to see it.</p>
+      <div class="pokes"><button class="btn pr" data-act="goto" data-v="story">Begin the Story Quest</button><button class="btn" data-act="tour">Spotlight tour</button><button class="btn" data-act="goto" data-v="lab">Free sandbox</button></div>
+    </div>
+    <div id="tp-hero">
+      <div class="stage" id="stage-hero" style="height:400px"></div>
+      <div class="pokes"><button class="btn" data-act="hero" data-g="X">Flip (X)</button><button class="btn" data-act="hero" data-g="H">Coin-flip (H)</button><button class="btn" data-act="hero" data-g="Z">Twist (Z)</button><button class="btn" data-act="hero" data-g="S">Quarter-twist (S)</button><button class="btn" data-act="hero" data-g="R">Reset</button></div>
+      <div class="sub mono" id="heroRead"></div>
+    </div>
+  </div>
+  <h3 style="margin-top:22px">A quantum computer in 30 seconds</h3>
+  <div class="beats">
+    <div class="p"><b>0:00</b> A normal bit is 0 or 1, like a light switch. A qubit can also sit anywhere in between, like a dimmer. North pole is 0, South pole is 1, everything else is a blend.</div>
+    <div class="p"><b>0:10</b> Gates are turns of the arrow. Some blend 0 and 1 (superposition), some link two qubits so they share one fate (entanglement). Programs are just lists of gates.</div>
+    <div class="p"><b>0:20</b> At the end you measure. The blend collapses to a single 0 or 1, with odds set by the arrow. Clever circuits steer those odds so the right answer becomes likely.</div>
+  </div>
+  <h3>Your roadmap</h3>
+  <div class="road">
+    <a href="#lab" data-v="lab"><em data-d="lab"></em><b>1 · 3D Sandbox</b><p class="muted">Build circuits with three qubits and watch every turn.</p></a>
+    <a href="#missions" data-v="missions"><em data-d="missions"></em><b>2 · Problem Solver</b><p class="muted">Teleport a state and beat classical computing with Deutsch-Jozsa.</p></a>
+    <a href="#atlas" data-v="atlas"><em data-d="atlas"></em><b>3 · Atlas &amp; hardware</b><p class="muted">Plain-English glossary and the gates real chips run.</p></a>
+    <a href="#story" data-v="story"><em data-d="story"></em><b>★ Story Quest</b><p class="muted">Ten chapters that teach every concept, from one arrow to teleportation.</p></a>
+  </div>
+</section>
+
+<section id="v-lab" class="view"><div class="lab">
+  <aside class="p" id="tp-gates">
+    <h3>Gate palette</h3>
+    <div class="chips" id="tqs"><label>Target</label><button data-act="tq" data-q="0">q0</button><button data-act="tq" data-q="1">q1</button><button data-act="tq" data-q="2">q2</button></div>
+    <div class="chips c" id="cqs"><label>Control</label><button data-act="cq" data-q="0">q0</button><button data-act="cq" data-q="1">q1</button><button data-act="cq" data-q="2">q2</button></div>
+    <div class="gg" id="ggrid"></div>
+    <div class="lbl"><span>Rotation angle for Rx / Ry / Rz</span><span class="mono" id="angv">90°</span></div>
+    <input type="range" id="ang" min="0" max="360" value="90">
+    <h3 style="margin-top:12px">Presets</h3>
+    <div class="presets">
+      <button class="btn" data-act="preset" data-p="bell">Bell pair</button>
+      <button class="btn" data-act="preset" data-p="ghz">GHZ (3 entangled)</button>
+      <button class="btn" data-act="preset" data-p="walk">Walk the equator</button>
+    </div>
+    <div id="forge"><h3>Circuit Forge</h3><p class="sub" style="margin-top:0">Pick a target state. The Forge searches for the shortest circuit that builds it.</p><select id="ft" style="width:100%"><option>Bell Φ+</option><option>Bell Φ−</option><option>Bell Ψ+</option><option>Bell Ψ−</option><option>GHZ</option><option>GHZ−</option><option>Uniform |+++⟩</option><option value="custom">Custom single qubit (θ, φ)</option></select><div id="fcus" hidden><div class="lbl"><span>θ</span><span class="mono" id="fthv">60°</span></div><input type="range" id="fth" min="0" max="180" value="60"><div class="lbl"><span>φ</span><span class="mono" id="fphv">90°</span></div><input type="range" id="fph" min="0" max="360" value="90"></div><button class="btn am" data-act="forge" style="margin-top:8px;width:100%">Forge circuit</button><div id="fout" class="sub"></div></div>
+  </aside>
+  <div class="mid">
+    <div class="stage" id="stage-lab"></div>
+    <div class="p" id="tp-circuit">
+      <div class="tr"><button class="btn" data-act="t" data-d="reset">⏮ Start</button><button class="btn" data-act="t" data-d="back">◀ Step</button><button class="btn" data-act="t" data-d="fwd">Step ▶</button><button class="btn pr" data-act="t" data-d="play">Play</button><button class="btn" data-act="t" data-d="undo">Undo</button><button class="btn" data-act="t" data-d="clear">Clear</button><span class="muted" style="font-size:12px;align-self:center">Drag gates onto a wire · double-click a step to delete it</span></div>
+      <div class="circ"><div class="rows"><span>q0</span><span>q1</span><span>q2</span></div><div id="circ" style="display:flex"></div></div>
+    </div>
+  </div>
+  <aside class="rt">
+    <div class="p" id="story"></div>
+    <div class="p lc" id="tp-inspect"><div id="card-lab"></div></div>
+    <div class="p" id="tp-chart"><h3>Probability and phase</h3><div class="seg" style="margin-bottom:8px"><button class="on" data-act="cmode" data-m="prob">Probability</button><button data-act="cmode" data-m="amp">Amplitude (re / im)</button></div><div id="chart-lab"></div><div class="sub">Reads q0 q1 q2. Bar height is probability. Color and dial show phase.</div><div class="tr" style="margin-top:8px"><button class="btn am" data-act="measure">Measure ×1000</button></div></div>
+    <div class="p" id="tp-lin"><h3>Statevector and matrix</h3><div id="lin"></div></div>
+  </aside>
+</div></section>
+
+<section id="v-missions" class="view"><div class="mis">
+  <div class="p" id="tp-mission">
+    <div class="seg" style="margin-bottom:10px"><button data-act="mk" data-k="tele" class="on">A · Teleportation</button><button data-act="mk" data-k="dj">B · Deutsch-Jozsa</button></div>
+    <div id="mbody"></div>
+  </div>
+  <div class="stage" id="stage-m"></div>
+  <aside class="rt">
+    <div class="p lc"><div id="card-m"></div></div>
+    <div class="p"><h3>Probability and phase</h3><div id="chart-m"></div></div>
+  </aside>
+</div></section>
+
+<section id="v-atlas" class="view"><div class="atlas" id="tp-atlas">
+  <div class="p"><h3>Terminology Atlas</h3><input type="search" id="q" placeholder="Search: entanglement, phase, oracle…"><div class="gl" id="gl2"></div></div>
+  <div class="p" id="tp-decomp"><h3>Unitary to native hardware gates</h3>
+    <p class="muted">Real chips only run a few gates. Any single-qubit gate U becomes Rz(φ+π) · √X · Rz(θ+π) · √X · Rz(λ), equal up to a global phase that nothing can measure.</p>
+    <select id="dg"><option>H</option><option>X</option><option>Y</option><option>Z</option><option>S</option><option>T</option><option value="RX">Rx(θ)</option><option value="RY">Ry(θ)</option><option value="U3">Custom U(θ,φ,λ)</option></select>
+    <div class="dr"><span>θ</span><input type="range" id="dth" min="0" max="360" value="90"><output class="mono" id="oth"></output></div>
+    <div class="dr"><span>φ</span><input type="range" id="dph" min="0" max="360" value="45"><output class="mono" id="oph"></output></div>
+    <div class="dr"><span>λ</span><input type="range" id="dla" min="0" max="360" value="30"><output class="mono" id="ola"></output></div>
+    <div id="dout"></div>
+  </div>
+</div></section>
+</main>
+
+<div id="toast"></div>
+<div id="spot"></div>
+<div id="tip"><h4 id="tt"></h4><p id="tx" style="margin-top:6px"></p><div class="r"><span class="muted mono" id="tn"></span><span><button class="btn" data-act="tskip">Skip</button> <button class="btn pr" data-act="tnext" id="tnx">Next</button></span></div></div>
+
+<div id="cv" style="display:none"><canvas id="gl"></canvas>
+  <div class="tbar" id="tbar">
+    <div class="seg" id="modeSeg"><button data-act="mode" data-m="one">One qubit</button><button data-act="mode" data-m="all">All three</button></div>
+    <div class="seg" id="qSeg"><button data-act="qsel" data-q="0">q0</button><button data-act="qsel" data-q="1">q1</button><button data-act="qsel" data-q="2">q2</button></div>
+    <div class="seg"><button data-act="cam" data-c="Front">Front</button><button data-act="cam" data-c="Top">Top</button><button data-act="cam" data-c="Side">Side</button><button data-act="cam" data-c="Iso">Iso</button></div>
+  </div>
+  <div class="hud mono" id="hud"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,2119 @@
+/* ==========================================================================
+   BASE VARIABLES & RESET
+   ========================================================================== */
+:root {
+  --bg: #070B14;
+  --s: #0F172A;
+  --s2: #131B2E;
+  --s3: #1E293B;
+  --tx: #EEF0FF;
+  --mu: #A3ABC4;
+  --ol: #283044;
+  --cy: #38BDF8;
+  --vi: #A855F7;
+  --em: #10B981;
+  --am: #F59E0B;
+  --er: #FF5449;
+  color-scheme: dark;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(1200px 700px at 70% -10%, #0f1d3a 0, var(--bg) 60%) fixed;
+  color: var(--tx);
+  font: 14px/1.55 Inter, system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+.mono,
+code,
+kbd {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+p {
+  margin: 0 0 8px;
+}
+
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   FULL-SCREEN 3D BACKGROUND & LAYERED GLASS ARCHITECTURE
+   ========================================================================== */
+#cv {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 0 !important;
+  background: radial-gradient(circle at 50% 45%, #12264f 0%, #070B14 78%);
+}
+
+#gl {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+header,
+.view {
+  position: relative;
+  z-index: 10;
+  pointer-events: none;
+}
+
+header *,
+.p,
+.road a,
+.hero > div:first-child,
+#tp-hero .pokes,
+#tp-hero .sub,
+.tbar,
+#spot,
+#tip {
+  pointer-events: auto;
+}
+
+/* ==========================================================================
+   HEADER & NAVIGATION
+   ========================================================================== */
+header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 10px 20px;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.14);
+  background: rgba(7, 11, 20, 0.55);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 17px;
+}
+
+.brand span {
+  color: var(--cy);
+}
+
+nav {
+  display: flex;
+  gap: 4px;
+  flex: 1;
+  flex-wrap: wrap;
+}
+
+nav a {
+  padding: 7px 14px;
+  border-radius: 999px;
+  color: var(--mu);
+  text-decoration: none;
+  border: 1px solid transparent;
+}
+
+nav a:hover {
+  color: var(--tx);
+}
+
+nav a.on {
+  color: var(--tx);
+  background: rgba(30, 41, 59, 0.78);
+  border-color: rgba(56, 189, 248, 0.25);
+}
+
+nav a i {
+  font-style: normal;
+  color: var(--em);
+  margin-left: 4px;
+}
+
+nav a:focus-visible {
+  outline: 2px solid var(--cy);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   BUTTONS & GLASS PANELS
+   ========================================================================== */
+.btn {
+  background: rgba(30, 41, 59, 0.8);
+  border: 1px solid var(--ol);
+  border-radius: 10px;
+  padding: 7px 13px;
+}
+
+.btn:hover {
+  border-color: var(--cy);
+}
+
+.btn.pr {
+  background: var(--cy);
+  color: #001E2C;
+  font-weight: 600;
+  border-color: var(--cy);
+}
+
+.btn.am {
+  background: var(--am);
+  color: #2A1700;
+  border-color: var(--am);
+  font-weight: 600;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.view {
+  display: none;
+  padding: 18px 20px 40px;
+  max-width: 1720px;
+  min-height: calc(100vh - 58px);
+  margin: auto;
+}
+
+.view.on {
+  display: block;
+}
+
+.p {
+  background: rgba(11, 17, 32, 0.54);
+  border: 1px solid rgba(56, 189, 248, 0.16);
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.muted {
+  color: var(--mu);
+}
+
+.good {
+  color: var(--em);
+}
+
+.bad {
+  color: var(--er);
+}
+
+.warn {
+  color: var(--am);
+}
+
+/* ==========================================================================
+   WELCOME HERO & TRANSPARENT 3D STAGE PLACEHOLDERS
+   ========================================================================== */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 24px;
+  min-height: 440px;
+  align-items: center;
+}
+
+.hero h1 {
+  font-size: clamp(30px, 4.4vw, 46px);
+  line-height: 1.08;
+  margin: 6px 0 14px;
+  letter-spacing: -0.025em;
+}
+
+.stage {
+  position: relative;
+  height: 440px;
+  border-radius: 14px;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  overflow: visible;
+  pointer-events: none;
+}
+
+#tp-hero.stage {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-end;
+  text-align: right;
+  padding: 8px 12px 0 0;
+}
+
+#tp-hero .pokes {
+  margin-top: 0;
+  justify-content: flex-end;
+}
+#v-welcome #tp-hero,
+#v-welcome .hero > .stage {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  align-items: flex-end !important;
+  text-align: right !important;
+  padding: 0 !important;
+}
+
+#v-welcome #tp-hero .pokes {
+  margin-top: 0 !important;
+  justify-content: flex-end !important;
+}
+
+.tbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  pointer-events: none;
+}
+
+.tbar > * {
+  pointer-events: auto;
+}
+
+#cv.herom ~ .view .tbar,
+#cv.herom ~ .view .hud,
+.stage .tbar.hidden,
+.stage .hud.hidden {
+  display: none;
+}
+
+.seg {
+  display: flex;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(56, 189, 248, 0.18);
+  border-radius: 10px;
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+}
+
+.seg button {
+  background: none;
+  border: 0;
+  padding: 5px 10px;
+  color: var(--mu);
+}
+
+.seg button.on {
+  background: var(--cy);
+  color: #001E2C;
+  font-weight: 600;
+}
+
+.hud {
+  position: absolute;
+  top: 42px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  color: var(--mu);
+  pointer-events: none;
+  text-shadow: 0 1px 3px #000;
+  text-align: center;
+  background: rgba(7, 11, 20, 0.65);
+  backdrop-filter: blur(10px);
+  padding: 6px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  width: max-content;
+  max-width: 92%;
+  z-index: 4;
+}
+
+.hud b {
+  color: var(--tx);
+}
+
+.beats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.beats .p b {
+  color: var(--cy);
+  font-family: "JetBrains Mono", monospace;
+}
+
+.road {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.road a {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid rgba(56, 189, 248, 0.16);
+  border-radius: 14px;
+  padding: 14px;
+  background: rgba(19, 27, 46, 0.62);
+  backdrop-filter: blur(14px);
+}
+
+.road a:hover {
+  border-color: var(--cy);
+}
+
+.road a em {
+  font-style: normal;
+  color: var(--em);
+  float: right;
+}
+
+.pokes {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+/* ==========================================================================
+   3D SANDBOX & GATE PALETTE
+   ========================================================================== */
+.lab {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr) 360px;
+  gap: 14px;
+  align-items: start;
+}
+
+.lab .stage {
+  height: min(56vh, 540px);
+  min-height: 340px;
+}
+
+.mid,
+.rt {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.gg {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin: 8px 0;
+}
+
+.gg button {
+  position: relative;
+  padding: 9px 0;
+  border-radius: 10px;
+  background: rgba(30, 41, 59, 0.78);
+  border: 1px solid var(--ol);
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 600;
+}
+
+.gg button:hover {
+  border-color: var(--cy);
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.3);
+}
+
+.gg .two {
+  color: var(--am);
+}
+
+.gg .hh {
+  color: var(--em);
+}
+
+.gg .two:not(.lock):hover {
+  border-color: var(--am);
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.32);
+}
+
+.gg .hh:not(.lock):hover {
+  border-color: var(--em);
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.32);
+}
+
+.gg button.lock {
+  opacity: 0.22;
+  cursor: not-allowed;
+  border-style: dashed;
+  filter: saturate(0.35);
+}
+
+.gg button.lock:hover,
+.gg button.lock:active {
+  border-color: var(--ol);
+  box-shadow: none;
+  transform: none;
+}
+
+.gg button:focus-visible,
+.chips button:focus-visible,
+.presets .btn:focus-visible {
+  outline: 2px solid var(--cy);
+  outline-offset: 2px;
+}
+
+.gg .two:focus-visible,
+.chips.c button:focus-visible {
+  outline-color: var(--am);
+}
+
+.gg .hh:focus-visible {
+  outline-color: var(--em);
+}
+
+.gg button.lock:focus-visible {
+  outline: 2px dashed var(--mu);
+  outline-offset: 2px;
+}
+
+.chips {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin: 6px 0;
+}
+
+.chips button {
+  flex: 1;
+  padding: 5px 0;
+  border-radius: 8px;
+  background: rgba(30, 41, 59, 0.78);
+  border: 1px solid var(--ol);
+  font-family: "JetBrains Mono", monospace;
+}
+
+.chips button:hover {
+  border-color: var(--mu);
+}
+
+.chips button.on {
+  border-color: var(--cy);
+  color: var(--cy);
+}
+
+.chips button.on:hover {
+  border-color: var(--cy);
+}
+
+.chips.c button.on {
+  border-color: var(--am);
+  color: var(--am);
+}
+
+.chips.c button.on:hover {
+  border-color: var(--am);
+}
+
+.chips label {
+  width: 58px;
+  color: var(--mu);
+  font-size: 12px;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--cy);
+}
+
+.lbl {
+  font-size: 12px;
+  color: var(--mu);
+  display: flex;
+  justify-content: space-between;
+}
+
+.presets {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.presets button {
+  text-align: left;
+}
+
+/* ==========================================================================
+   QUANTUM CIRCUIT TIMELINE
+   ========================================================================== */
+.circ {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  padding: 6px 0 10px;
+  min-height: 150px;
+  align-items: flex-start;
+  outline: 2px dashed transparent;
+  outline-offset: -3px;
+}
+
+.circ.dz {
+  outline: 2px dashed var(--cy);
+  outline-offset: -3px;
+  border-radius: 10px;
+  background: rgba(56, 189, 248, 0.06);
+  box-shadow: inset 0 0 26px rgba(56, 189, 248, 0.1);
+}
+
+.circ.dz .cell::before {
+  background: rgba(56, 189, 248, 0.5);
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  padding-right: 8px;
+}
+
+.rows span,
+.cell {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rows span {
+  font-family: "JetBrains Mono", monospace;
+  color: var(--mu);
+  font-size: 12px;
+  justify-content: flex-start;
+  width: 28px;
+}
+
+.cc {
+  position: relative;
+  flex: none;
+  width: 52px;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.cc:hover {
+  background: rgba(56, 189, 248, 0.08);
+}
+
+.cc.fut {
+  opacity: 0.35;
+}
+
+.cc.fut:hover {
+  opacity: 0.6;
+}
+
+.cc:focus-visible {
+  outline: 2px solid var(--cy);
+  outline-offset: 1px;
+}
+
+.cc.now {
+  background: rgba(56, 189, 248, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.32), 0 0 16px rgba(56, 189, 248, 0.16);
+}
+
+.cc.now .gt {
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.45);
+}
+
+.cc.now .gt.h {
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.45);
+}
+
+.cc.now .gt.tg {
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.5);
+}
+
+.cc.now .ctl {
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.7);
+}
+
+.cc.now .lk {
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.55);
+}
+
+.cc:hover .gt {
+  border-color: var(--cy);
+}
+
+.cc:hover .gt.h {
+  border-color: var(--em);
+}
+
+.cc:hover .gt.tg {
+  border-color: var(--am);
+}
+
+.cc:hover .lk {
+  box-shadow: 0 0 6px rgba(245, 158, 11, 0.45);
+}
+
+.cell {
+  position: relative;
+}
+
+.cell::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: var(--ol);
+}
+
+.gt {
+  position: relative;
+  z-index: 2;
+  min-width: 34px;
+  padding: 5px 4px;
+  text-align: center;
+  border-radius: 8px;
+  background: var(--s3);
+  border: 1px solid var(--cy);
+  font: 600 12px "JetBrains Mono", monospace;
+}
+
+.gt.h {
+  border-color: var(--em);
+  color: var(--em);
+}
+
+.gt.tg {
+  border-color: var(--am);
+  color: var(--am);
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  line-height: 19px;
+  font-size: 18px;
+}
+
+.ctl {
+  position: relative;
+  z-index: 2;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--am);
+}
+
+.lk {
+  position: absolute;
+  left: 25px;
+  width: 2px;
+  background: var(--am);
+  z-index: 1;
+}
+
+.tr {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+/* ==========================================================================
+   INSPECTOR CARD & CHARTS
+   ========================================================================== */
+.lc h4 {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.lc .sec {
+  border-left: 3px solid var(--cy);
+  padding: 2px 0 2px 10px;
+  margin: 9px 0;
+}
+
+.lc .sec:nth-child(3) {
+  border-color: var(--em);
+}
+
+.lc .sec:nth-child(4) {
+  border-color: var(--am);
+}
+
+.lc .sec:nth-child(5) {
+  border-color: var(--vi);
+}
+
+.lc .sec b {
+  display: block;
+  font-size: 12px;
+  color: var(--mu);
+  font-weight: 600;
+}
+
+.pill {
+  background: var(--s3);
+  border: 1px solid var(--vi);
+  color: #F0DBFF;
+  border-radius: 999px;
+  padding: 3px 10px;
+  margin: 2px 4px 2px 0;
+  font-size: 12px;
+}
+
+.pill:hover {
+  background: #2C0051;
+}
+
+.tbx {
+  margin-top: 8px;
+  background: rgba(19, 27, 46, 0.72);
+  border: 1px solid var(--vi);
+  border-radius: 12px;
+  padding: 10px 12px;
+  backdrop-filter: blur(8px);
+}
+
+.tbx .an {
+  color: var(--em);
+}
+
+.chart {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 4px;
+  height: 190px;
+  align-items: end;
+}
+
+.chart .col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  justify-content: flex-end;
+  gap: 2px;
+  font-size: 10px;
+}
+
+.bw {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  border-bottom: 1px solid var(--ol);
+}
+
+.bw.amp {
+  display: block;
+  position: relative;
+}
+
+.ab {
+  position: absolute;
+  left: 3%;
+  width: 42%;
+  border-radius: 3px;
+}
+
+.ab + .ab {
+  left: 55%;
+}
+
+.zl {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: var(--mu);
+  opacity: 0.5;
+}
+
+.bar {
+  width: 100%;
+  border-radius: 4px 4px 0 0;
+  min-height: 1px;
+  transition: height 0.5s;
+}
+
+.ghost {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border: 1px dashed #fff;
+  border-radius: 3px 3px 0 0;
+  pointer-events: none;
+}
+
+.k {
+  font-family: "JetBrains Mono", monospace;
+  color: var(--mu);
+}
+
+.sub {
+  font-size: 12px;
+  color: var(--mu);
+  margin-top: 6px;
+}
+
+/* ==========================================================================
+   MISSIONS & PROBLEM SOLVER
+   ========================================================================== */
+.mis {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr) 360px;
+  gap: 14px;
+  align-items: start;
+}
+
+.mis .stage {
+  height: min(58vh, 560px);
+  min-height: 340px;
+}
+
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0;
+}
+
+.steps li {
+  display: flex;
+  gap: 8px;
+  padding: 7px 9px;
+  border: 1px solid var(--ol);
+  border-radius: 10px;
+  margin-bottom: 6px;
+  cursor: pointer;
+  background: rgba(19, 27, 46, 0.65);
+  backdrop-filter: blur(8px);
+}
+
+.steps li.done {
+  border-color: var(--em);
+}
+
+.steps li.next {
+  border-color: var(--am);
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.25);
+}
+
+.steps li i {
+  font-style: normal;
+  width: 18px;
+  color: var(--em);
+}
+
+.stat {
+  background: rgba(19, 27, 46, 0.65);
+  border: 1px solid var(--ol);
+  border-radius: 10px;
+  padding: 9px 11px;
+  margin-top: 8px;
+  backdrop-filter: blur(8px);
+}
+
+.stat .big {
+  font: 600 22px "JetBrains Mono", monospace;
+}
+
+.cnt {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   ATLAS & DECOMPOSER
+   ========================================================================== */
+.atlas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 14px;
+}
+
+.atlas input[type="search"] {
+  width: 100%;
+  background: rgba(19, 27, 46, 0.7);
+  border: 1px solid var(--ol);
+  border-radius: 10px;
+  padding: 9px 12px;
+  margin-bottom: 10px;
+}
+
+.gl {
+  max-height: 640px;
+  overflow: auto;
+  display: grid;
+  gap: 8px;
+}
+
+.gl article {
+  background: rgba(19, 27, 46, 0.65);
+  border: 1px solid var(--ol);
+  border-radius: 12px;
+  padding: 10px 12px;
+  backdrop-filter: blur(8px);
+}
+
+.gl .an {
+  color: var(--em);
+  font-size: 13px;
+}
+
+.mx {
+  display: inline-block;
+  margin: 6px 10px 6px 0;
+  vertical-align: top;
+}
+
+.mx b {
+  display: block;
+  font-size: 12px;
+  color: var(--mu);
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.mx table {
+  border-left: 2px solid var(--cy);
+  border-right: 2px solid var(--cy);
+  border-radius: 6px;
+  border-spacing: 10px 2px;
+  font: 12px "JetBrains Mono", monospace;
+}
+
+.chain {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 8px 0;
+}
+
+.chain span {
+  padding: 5px 9px;
+  border-radius: 8px;
+  border: 1px solid var(--ol);
+  background: rgba(19, 27, 46, 0.7);
+  font: 12px "JetBrains Mono", monospace;
+}
+
+.chain .v {
+  border-color: var(--vi);
+}
+
+.chain .ph {
+  border-color: var(--am);
+  color: var(--am);
+}
+
+select,
+.atlas input[type="range"] {
+  background: var(--s3);
+  border: 1px solid var(--ol);
+  border-radius: 8px;
+  padding: 4px 8px;
+}
+
+.dr {
+  display: grid;
+  grid-template-columns: 30px 1fr 60px;
+  gap: 8px;
+  align-items: center;
+  margin: 4px 0;
+}
+
+/* ==========================================================================
+   TOUR OVERLAYS, STORY QUEST & TOAST
+   ========================================================================== */
+#spot {
+  position: fixed;
+  z-index: 50;
+  border-radius: 14px;
+  box-shadow: 0 0 0 9999px rgba(3, 6, 12, 0.78), 0 0 0 2px var(--cy), 0 0 26px var(--cy);
+  pointer-events: none;
+  transition: all 0.35s;
+  display: none;
+}
+
+#tip {
+  position: fixed;
+  z-index: 51;
+  width: min(330px, 92vw);
+  background: var(--s);
+  border: 1px solid var(--cy);
+  border-radius: 14px;
+  padding: 14px;
+  display: none;
+  box-shadow: 0 12px 40px #000;
+}
+
+#tip .r {
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+}
+
+#story {
+  display: none;
+}
+
+body.story #story {
+  display: block;
+}
+
+body.story .presets {
+  display: none;
+}
+
+#forge {
+  display: none;
+  margin-top: 12px;
+  border-top: 1px solid var(--ol);
+  padding-top: 10px;
+}
+
+body:not(.story) #forge,
+body.forge-on #forge {
+  display: block;
+}
+
+.bub {
+  display: flex;
+  gap: 10px;
+  margin: 10px 0;
+  padding: 10px;
+  border: 1px solid var(--c);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.bub i {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--c);
+  color: #06101c;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.bub b {
+  color: var(--c);
+}
+
+.bub p {
+  margin: 2px 0 0;
+}
+
+.dots {
+  display: flex;
+  gap: 4px;
+  margin: 4px 0 8px;
+}
+
+.dot {
+  width: 18px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--ol);
+}
+
+.dot.d {
+  background: var(--em);
+}
+
+.dot.n {
+  background: var(--am);
+}
+
+.task {
+  display: flex;
+  gap: 8px;
+  padding: 5px 0;
+}
+
+.task i {
+  font-style: normal;
+  width: 18px;
+}
+
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  background: var(--s3);
+  border: 1px solid var(--am);
+  border-radius: 10px;
+  padding: 8px 14px;
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: 60;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   STORY NARRATOR · ANIMATED GUIDE CHARACTER
+   Element is created by JS as a sibling above #story, so it
+   survives storyUI() re-renders. Shown only in body.story.
+   ========================================================================== */
+.ql-narr {
+  display: none;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.92);
+  backdrop-filter: blur(12px);
+  border: 1px solid color-mix(in srgb, var(--nc) 32%, transparent);
+  position: sticky;
+  top: 14px;
+  z-index: 5;
+  overflow: hidden;
+  --nc: var(--cy);
+}
+
+body.story .ql-narr {
+  display: flex;
+}
+
+.ql-narr::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(130px 90px at 44px 50%, rgba(56, 189, 248, 0.16), transparent 70%);
+  background: radial-gradient(130px 90px at 44px 50%, color-mix(in srgb, var(--nc) 24%, transparent), transparent 70%);
+}
+
+.ql-av {
+  flex: none;
+  width: 84px;
+  height: 84px;
+  position: relative;
+}
+
+.ql-av svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ql-meta {
+  min-width: 0;
+  position: relative;
+}
+
+.ql-name {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--nc);
+  line-height: 1.2;
+}
+
+.ql-say {
+  font-size: 12px;
+  color: var(--mu);
+  margin-top: 2px;
+}
+
+.ql-eq {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 14px;
+  margin-top: 7px;
+}
+
+.ql-eq i {
+  width: 3px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--nc);
+  opacity: 0.35;
+  transform: scaleY(0.25);
+  transform-origin: bottom;
+}
+
+/* SVG parts */
+.ql-ring {
+  fill: none;
+  stroke: var(--vi);
+  stroke-opacity: 0.55;
+  stroke-width: 1.4;
+}
+
+.ql-el {
+  fill: #F0DBFF;
+}
+
+.ql-halo {
+  fill: var(--nc);
+  opacity: 0.16;
+}
+
+.ql-head {
+  transform-box: view-box;
+  transform-origin: 50px 52px;
+}
+
+.ql-eye {
+  fill: #06101c;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.ql-glint {
+  fill: #fff;
+  opacity: 0.9;
+}
+
+.ql-happy {
+  display: none;
+  fill: none;
+  stroke: #06101c;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.ql-smile {
+  fill: none;
+  stroke: #06101c;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+.ql-mouth {
+  display: none;
+  fill: #06101c;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.ql-blush {
+  fill: #ff8fb1;
+  opacity: 0.32;
+}
+
+.ql-q {
+  opacity: 0;
+  fill: var(--am);
+  font: 700 18px Inter, system-ui, sans-serif;
+}
+
+/* Moods (static state, works with reduced motion too) */
+.ql-narr[data-mood="talk"] .ql-smile {
+  display: none;
+}
+
+.ql-narr[data-mood="talk"] .ql-mouth {
+  display: block;
+}
+
+.ql-narr[data-mood="cheer"] .ql-eyes {
+  display: none;
+}
+
+.ql-narr[data-mood="cheer"] .ql-happy {
+  display: block;
+}
+
+.ql-narr[data-mood="think"] .ql-q {
+  opacity: 1;
+}
+
+.ql-narr[data-mood="think"] .ql-head {
+  transform: rotate(-7deg);
+}
+
+.ql-narr[data-mood="talk"] .ql-eq i {
+  opacity: 0.9;
+}
+
+/* Dialogue focus: newest bubble glows, earlier ones recede a little */
+#story .bub:not(.ql-latest) {
+  opacity: 0.8;
+}
+
+#story .bub.ql-latest {
+  box-shadow: 0 0 0 1px var(--c), 0 0 16px -4px var(--c);
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+@media (max-width: 1100px) {
+  .lab,
+  .mis,
+  .atlas,
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lab .stage,
+  .mis .stage {
+    height: 360px;
+  }
+
+  .road {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .beats {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   ANIMATIONS & TRANSITIONS
+   ========================================================================== */
+
+/* --- Animation 01: Welcome Hero Entrance --- */
+@keyframes ql-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ql-rise-lg {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ql-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* --- Animation 02: Screen / Navigation Transitions --- */
+@keyframes ql-view-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ql-view-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ql-panel-in {
+  from {
+    opacity: 0;
+    transform: translate3d(-10px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* --- Animation 05: Drag Zone Pulse --- */
+@keyframes ql-dz-pulse {
+  from {
+    box-shadow: inset 0 0 22px rgba(56, 189, 248, 0.07);
+  }
+  to {
+    box-shadow: inset 0 0 34px rgba(56, 189, 248, 0.16);
+  }
+}
+
+/* --- Animation 06: Circuit Step / Play Feedback --- */
+@keyframes ql-step-ring {
+  0% {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+  30% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+@keyframes ql-step-wire {
+  0% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  35% {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes ql-step-pop {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes ql-step-link {
+  0% {
+    opacity: 0.25;
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* --- Animation 07: Story Quest Chapter Transitions --- */
+@keyframes ql-s-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ql-s-dot {
+  from {
+    opacity: 0;
+    transform: scaleX(0.3);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes ql-s-done {
+  0% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+  30% {
+    box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.5), 0 0 14px rgba(16, 185, 129, 0.26);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+
+@keyframes ql-s-tick {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.4;
+  }
+  60% {
+    transform: scale(1.18);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* --- Animation 08: Problem Solver & Atlas Reveals --- */
+@keyframes ql-m-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ql-m-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+  30% {
+    box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.5), 0 0 14px rgba(16, 185, 129, 0.24);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+  }
+}
+
+@keyframes ql-m-tick {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.4;
+  }
+  60% {
+    transform: scale(1.18);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes ql-m-fade {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ql-g-in {
+  from {
+    opacity: 0;
+    transform: scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes ql-d-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 4px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* --- Narrator Character Keyframes --- */
+@keyframes ql-bob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes ql-blink {
+  0%, 92%, 100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes ql-mouth {
+  0%, 100% {
+    transform: scaleY(0.5);
+  }
+  25% {
+    transform: scaleY(1.4);
+  }
+  50% {
+    transform: scaleY(0.8);
+  }
+  75% {
+    transform: scaleY(1.7);
+  }
+}
+
+@keyframes ql-hop {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  45% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes ql-eqb {
+  from {
+    transform: scaleY(0.25);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* ==========================================================================
+   REDUCED MOTION GUARDED RULES
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  /* 01: Welcome staggered entrances */
+  #v-welcome.on .hero > div:first-child > div,
+  #v-welcome.on .hero > div:first-child > h1,
+  #v-welcome.on .hero > div:first-child > p,
+  #v-welcome.on .hero > div:first-child .pokes .btn,
+  #v-welcome.on #tp-hero .pokes .btn,
+  #v-welcome.on #tp-hero .sub,
+  #v-welcome.on > h3,
+  #v-welcome.on .beats .p,
+  #v-welcome.on .road a {
+    animation: ql-rise 0.62s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) backwards;
+  }
+
+  #v-welcome.on .hero > div:first-child > div {
+    --d: 0.04s;
+  }
+
+  #v-welcome.on .hero > div:first-child > h1 {
+    --d: 0.12s;
+    animation-name: ql-rise-lg;
+    animation-duration: 0.78s;
+  }
+
+  #v-welcome.on .hero > div:first-child > p {
+    --d: 0.26s;
+  }
+
+  #v-welcome.on .hero > div:first-child .pokes .btn:nth-child(1) {
+    --d: 0.38s;
+  }
+
+  #v-welcome.on .hero > div:first-child .pokes .btn:nth-child(2) {
+    --d: 0.44s;
+  }
+
+  #v-welcome.on .hero > div:first-child .pokes .btn:nth-child(3) {
+    --d: 0.5s;
+  }
+
+  #v-welcome.on #tp-hero .pokes .btn {
+    animation-name: ql-fade;
+    animation-duration: 0.5s;
+  }
+
+  #v-welcome.on #tp-hero .pokes .btn:nth-child(1) {
+    --d: 0.46s;
+  }
+
+  #v-welcome.on #tp-hero .pokes .btn:nth-child(2) {
+    --d: 0.51s;
+  }
+
+  #v-welcome.on #tp-hero .pokes .btn:nth-child(3) {
+    --d: 0.56s;
+  }
+
+  #v-welcome.on #tp-hero .pokes .btn:nth-child(4) {
+    --d: 0.61s;
+  }
+
+  #v-welcome.on #tp-hero .pokes .btn:nth-child(5) {
+    --d: 0.66s;
+  }
+
+  #v-welcome.on #tp-hero .sub {
+    --d: 0.72s;
+    animation-name: ql-fade;
+    animation-duration: 0.5s;
+  }
+
+  #v-welcome.on > h3:nth-of-type(1) {
+    --d: 0.62s;
+  }
+
+  #v-welcome.on .beats .p:nth-child(1) {
+    --d: 0.7s;
+  }
+
+  #v-welcome.on .beats .p:nth-child(2) {
+    --d: 0.78s;
+  }
+
+  #v-welcome.on .beats .p:nth-child(3) {
+    --d: 0.86s;
+  }
+
+  #v-welcome.on > h3:nth-of-type(2) {
+    --d: 0.94s;
+  }
+
+  #v-welcome.on .road a:nth-child(1) {
+    --d: 1s;
+  }
+
+  #v-welcome.on .road a:nth-child(2) {
+    --d: 1.06s;
+  }
+
+  #v-welcome.on .road a:nth-child(3) {
+    --d: 1.12s;
+  }
+
+  #v-welcome.on .road a:nth-child(4) {
+    --d: 1.18s;
+  }
+
+  /* 02: View transitions & Navigation */
+  .view.on {
+    animation: ql-view-in 0.22s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  #v-welcome.on {
+    animation-name: ql-view-fade;
+    animation-duration: 0.18s;
+  }
+
+  body.story #story {
+    animation: ql-panel-in 0.26s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  nav a {
+    position: relative;
+    transition:
+      color 0.18s ease,
+      background-color 0.18s ease,
+      border-color 0.18s ease,
+      box-shadow 0.18s ease,
+      transform 0.12s ease;
+  }
+
+  nav a:active {
+    transform: scale(0.97);
+  }
+
+  nav a::after {
+    content: "";
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 3px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--cy);
+    transform: scaleX(0);
+    transform-origin: center;
+    opacity: 0;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
+  }
+
+  nav a.on::after {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+
+  nav a.on {
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.14), 0 4px 14px rgba(56, 189, 248, 0.1);
+  }
+
+  /* 05: Gate palette & circuit hover/drag transitions */
+  .gg button {
+    transition:
+      transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.16s ease,
+      box-shadow 0.16s ease,
+      opacity 0.16s ease;
+  }
+
+  .gg button:not(.lock)::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -3px;
+    height: 3px;
+  }
+
+  .gg button:not(.lock):hover {
+    transform: translate3d(0, -2px, 0);
+  }
+
+  .gg button:not(.lock):active {
+    transform: translate3d(0, 0, 0) scale(0.98);
+    transition-duration: 0.06s;
+  }
+
+  .chips button {
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .circ {
+    transition: background-color 0.16s ease, box-shadow 0.16s ease, outline-color 0.16s ease;
+  }
+
+  .circ.dz {
+    outline-color: var(--cy);
+    animation: ql-dz-pulse 1.1s ease-in-out infinite alternate;
+  }
+
+  .circ .cell::before {
+    transition: background-color 0.16s ease;
+  }
+
+  .cc {
+    transition: background-color 0.16s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  }
+
+  .gt {
+    transition:
+      transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.16s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .cc:hover .gt {
+    transform: translate3d(0, -1px, 0);
+  }
+
+  .ctl {
+    transition: transform 0.16s ease, box-shadow 0.2s ease;
+  }
+
+  .cc:hover .ctl {
+    transform: scale(1.15);
+  }
+
+  .lk {
+    transition: box-shadow 0.2s ease;
+  }
+
+  /* 06: Circuit step / play feedback */
+  .cc.now::after,
+  .cc.ql-pulse::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 8px;
+    border: 1px solid var(--ql-c, var(--cy));
+    box-shadow: 0 0 10px var(--ql-c, var(--cy));
+    opacity: 0;
+    pointer-events: none;
+    animation: ql-step-ring 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .cc.now .gt,
+  .cc.now .ctl,
+  .cc.ql-pulse .gt,
+  .cc.ql-pulse .ctl {
+    animation: ql-step-pop 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .cc.now .lk,
+  .cc.ql-pulse .lk {
+    animation: ql-step-link 0.5s ease-out;
+  }
+
+  .cc.now .cell::after,
+  .cc.ql-pulse .cell::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 2px;
+    margin-top: -1px;
+    background: var(--ql-c, var(--cy));
+    box-shadow: 0 0 8px var(--ql-c, var(--cy));
+    opacity: 0;
+    pointer-events: none;
+    z-index: 1;
+    transform-origin: left center;
+  }
+
+  .cc.now .cell:has(.gt)::after,
+  .cc.now .cell:has(.ctl)::after,
+  .cc.ql-pulse .cell:has(.gt)::after,
+  .cc.ql-pulse .cell:has(.ctl)::after {
+    animation: ql-step-wire 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .cc.now:has(.ctl),
+  .cc.ql-pulse:has(.ctl) {
+    --ql-c: var(--am);
+  }
+
+  /* 07: Story Quest transitions */
+  #story .ql-h {
+    animation: ql-s-rise 0.32s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  #story .ql-dots .dot {
+    transform-origin: left center;
+    animation: ql-s-dot 0.3s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: calc(0.08s + var(--j, 0) * 28ms);
+  }
+
+  #story .bub.ql-in {
+    animation: ql-s-rise 0.38s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: calc(0.14s + var(--i, 0) * 90ms);
+  }
+
+  #story .task {
+    border-radius: 8px;
+  }
+
+  #story .task.ql-done {
+    animation: ql-s-done 0.9s ease-out;
+  }
+
+  #story .task.ql-done i {
+    animation: ql-s-tick 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Story Narrator Character Motion */
+  .ql-bob {
+    animation: ql-bob 3.6s ease-in-out infinite;
+  }
+
+  .ql-eye {
+    animation: ql-blink 4.8s infinite;
+  }
+
+  .ql-head {
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .ql-q {
+    transition: opacity 0.2s ease;
+  }
+
+  .ql-narr[data-mood="talk"] .ql-mouth {
+    animation: ql-mouth 0.42s linear infinite;
+  }
+
+  .ql-narr[data-mood="cheer"] .ql-bob {
+    animation: ql-hop 0.45s cubic-bezier(0.3, 0.7, 0.4, 1) 3;
+  }
+
+  .ql-narr[data-mood="talk"] .ql-eq i {
+    animation: ql-eqb 0.5s ease-in-out infinite alternate;
+  }
+
+  .ql-narr[data-mood="talk"] .ql-eq i:nth-child(2) {
+    animation-delay: -0.15s;
+  }
+
+  .ql-narr[data-mood="talk"] .ql-eq i:nth-child(3) {
+    animation-delay: -0.3s;
+  }
+
+  .ql-narr[data-mood="talk"] .ql-eq i:nth-child(4) {
+    animation-delay: -0.1s;
+  }
+
+  #story .bub {
+    transition: opacity 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  /* 08: Problem Solver and Atlas reveals */
+  #tp-mission .ql-m-in {
+    animation: ql-m-rise 0.34s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: calc(0.04s + var(--i, 0) * 55ms);
+  }
+
+  #tp-mission .steps li.ql-m-done {
+    animation: ql-m-pulse 0.9s ease-out;
+  }
+
+  #tp-mission .steps li.ql-m-done i {
+    animation: ql-m-tick 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  #tp-mission .ql-m-upd {
+    animation: ql-m-fade 0.45s ease-out;
+  }
+
+  #card-m.ql-m-fade {
+    animation: ql-m-fade 0.3s ease-out;
+  }
+
+  .gl article.ql-g-in {
+    transform-origin: top center;
+    animation: ql-g-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: calc(var(--i, 0) * 35ms);
+  }
+
+  #dout .ql-d-in {
+    animation: ql-d-in 0.32s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    animation-delay: calc(0.03s + var(--i, 0) * 45ms);
+  }
+}
+/* Push the circuit timeline slightly down so it clears the 3D sphere labels */
+#tp-circuit {
+  margin-top: 28px;
+}
